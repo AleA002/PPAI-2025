@@ -99,7 +99,6 @@ public class PantallaCerrarOrdenInspeccion {
     }
 
     public void pedirIngresarObservacionCierre() {
-        System.out.println("Entre aca");
         panelContenedor.removeAll();
 
         JLabel label = new JLabel("Ingrese la observación de cierre para la Orden");

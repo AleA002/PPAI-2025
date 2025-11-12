@@ -69,9 +69,9 @@ public class Sismografo {
         Sismografo s2 = new Sismografo(2, LocalDateTime.of(2023, 5, 15, 14, 45), "1359-9022", ba);
         Sismografo s3 = new Sismografo(3, LocalDateTime.of(2023, 7, 20, 9, 0), "7093-2144", mza);
 
-        Estado operativo = new Estado("Operativo", "Sismografo");
-        Estado fueraDeServicio = new Estado("Fuera de servicio", "Sismografo");
-        Estado enOrdenInspeccion = new Estado("en Orden Inspeccion", "Sismografo");
+        Estado operativo = new Operativo("Operativo", "Sismografo");
+        Estado fueraDeServicio = new FueraDeServicio("Fuera de servicio", "Sismografo");
+        Estado enOrdenInspeccion = new EnOrdenInspeccion("en Orden Inspeccion", "Sismografo");
 
         // Obtener el motivo "Mantenimiento programado" de la lista de MotivoTipo
         List<MotivoTipo> motivos = MotivoTipo.getMotivosTipo();
@@ -127,7 +127,7 @@ public class Sismografo {
 
 
     public CambioEstado crearCambioEstadoFS(LocalDateTime fechaHoraInicio, Empleado responsable, MotivoFueraDeServicio motivoFueraDeServicio) { //metodo del Sismografo
-        CambioEstado nuevoCambioEstado = new CambioEstado(new Estado("Fuera de Servicio", "Sismografo"), responsable, fechaHoraInicio, motivoFueraDeServicio);
+        CambioEstado nuevoCambioEstado = new CambioEstado(new FueraDeServicio("Fuera de Servicio", "Sismografo"), responsable, fechaHoraInicio, motivoFueraDeServicio);
         cambiosDeEstado.add(nuevoCambioEstado);
         return nuevoCambioEstado;
 
@@ -135,7 +135,7 @@ public class Sismografo {
 
     public CambioEstado crearCambioEstadoON(Empleado responsable, LocalDateTime fechaHoraInicio) {
         System.out.println("CAMBIO DE ESTADO CREADO");
-        CambioEstado nuevoCambioEstado = new CambioEstado(new Estado("Online", "Sismografo"), responsable, fechaHoraInicio);
+        CambioEstado nuevoCambioEstado = new CambioEstado(new Online("Online", "Sismografo"), responsable, fechaHoraInicio);
         cambiosDeEstado.add(nuevoCambioEstado);
         return nuevoCambioEstado;
 

@@ -1,9 +1,12 @@
 package Modelos;
 
-public class Estado {
+import java.time.LocalDateTime;
+
+public abstract class Estado {
     // atributos
     private String nombreEstado;
     private String ambito;
+
 
 
     // constructor
@@ -35,6 +38,9 @@ public class Estado {
         return false;
     }
 
+    public abstract void cerrarOrden(OrdenInspeccion seleccionadaOrden);
+
+
     @Override
     public String toString() {
         return "Estado{" +
@@ -42,4 +48,5 @@ public class Estado {
                 ", ambito='" + ambito + '\'' +
                 '}';
     }
+
 }

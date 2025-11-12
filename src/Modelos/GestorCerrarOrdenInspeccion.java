@@ -13,6 +13,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Date;
 import java.util.List;
 
 
@@ -77,11 +78,14 @@ public class GestorCerrarOrdenInspeccion {
         try {
             Gson gson = new GsonBuilder()
                     .registerTypeAdapter(LocalDateTime.class, new LocalDateTimeAdapter())
+                    .registerTypeAdapter(Estado.class, new EstadoTypeAdapter()) // 👈 agregado
                     .create();
+
             FileReader reader = new FileReader(rutaJson);
             Type listType = new TypeToken<List<OrdenInspeccion>>() {}.getType();
             listaOrdenesInspeccion = gson.fromJson(reader, listType);
             reader.close();
+
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -177,7 +181,7 @@ public class GestorCerrarOrdenInspeccion {
     public void tomarSeleccionOrdenInspeccion(int fila) {
         if (fila >= 0 && fila < listaOrdenesInspeccionOrdenadas.size()) {
             this.seleccionadaOrden = listaOrdenesInspeccionOrdenadas.get(fila);
-            System.out.println("Seleccionaste orden: " + seleccionadaOrden.getNroOrden());
+            //System.out.println("Seleccionaste orden: " + seleccionadaOrden.getNroOrden());
             pantalla.pedirActualizacionEstadoSismografo();
         } else {
             // Error defensivo
@@ -264,10 +268,12 @@ public class GestorCerrarOrdenInspeccion {
 
     private void actualizarOrdenACerrada() {
         fechaActual = getFechaActual();
-        //System.out.println(fechaActual);
-        seleccionadaOrden.setFechaHoraCierre(fechaActual);
 
-        seleccionadaOrden.cerrarOrden();
+        System.out.println(seleccionadaOrden.toDebugString());
+        seleccionadaOrden.cerrarOrden(fechaActual);
+
+        System.out.println("--------------- DESPUES DEL CAMBIO DE ESTADO ---------------");
+        System.out.println(seleccionadaOrden.toDebugString());
 
         MotivoTipo motivoSeleccionado = MotivoTipo.parse(motivoTipoSeleccionado);
         MotivoFueraDeServicio motivoFueraDeServicio = MotivoFueraDeServicio.parse(motivoSeleccionado, observacionCierre);

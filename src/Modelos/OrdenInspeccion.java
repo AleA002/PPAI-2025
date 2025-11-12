@@ -19,10 +19,11 @@ public class OrdenInspeccion {
 
 
     // constructor
-    public OrdenInspeccion(int nroOrden, Sismografo sismografo, Empleado empleado) {
+    public OrdenInspeccion(int nroOrden, Sismografo sismografo, Empleado empleado, Estado estado) {
         this.nroOrden = nroOrden;
         this.sismografo = sismografo;
         this.empleado = empleado;
+        this.estado = new CompletaRealizada("CompletaRealizada", "OrdenInspeccion");
     }
 
     // getters
@@ -104,9 +105,9 @@ public class OrdenInspeccion {
         return false;
     }
 
-    public void cerrarOrden() {
-        Estado estado = new Estado("Cerrado", "OrdenInspeccion");
-        this.setEstado(estado);
+    public void cerrarOrden(LocalDateTime fechaActual) {
+        setFechaHoraCierre(fechaActual);
+        estado.cerrarOrden(this);
     }
 
 
@@ -126,4 +127,20 @@ public class OrdenInspeccion {
                 ", empleado=" + empleado +
                 '}';
     }
+
+
+    public String toDebugString() {
+        return "\n ORDEN DE INSPECCIÓN #" + nroOrden +
+                "\n──────────────────────────────" +
+                "\n Inicio: " + (fechaHoraInicio != null ? fechaHoraInicio : "N/A") +
+                "\n Finalización: " + (fechaHoraFinalizacion != null ? fechaHoraFinalizacion : "N/A") +
+                "\n Cierre: " + (fechaHoraCierre != null ? fechaHoraCierre : "No cerrada") +
+                "\n Observación: " + (observacionCierre != null ? observacionCierre : "-") +
+                "\n Estado actual: " + (estado != null ? estado.getNombreEstado() : "Sin estado") +
+                "\n Estación: " + (estacionSismologica != null ? estacionSismologica.getNombre() : "Sin estación") +
+                "\n Sismógrafo Nº: " + (sismografo != null ? sismografo.getNroSerie() : "N/A") +
+                "\n Responsable: " + (empleado != null ? empleado.getNombre() + " " + empleado.getApellido() : "No asignado") +
+                "\n──────────────────────────────\n";
+    }
+
 }
